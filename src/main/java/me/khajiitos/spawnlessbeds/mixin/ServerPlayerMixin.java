@@ -9,7 +9,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ServerPlayer.class)
 public class ServerPlayerMixin {
 
-    @Inject(method = "setRespawnPosition", at = @At("HEAD"), cancellable = true)
+    // m_9208_ is the SRG name for setRespawnPosition in 1.20.1
+    @Inject(method = {"setRespawnPosition", "m_9208_"}, at = @At("HEAD"), cancellable = true)
     public void cancelSetRespawnPosition(CallbackInfo ci) {
         ci.cancel();
     }

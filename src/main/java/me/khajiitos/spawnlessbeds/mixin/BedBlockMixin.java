@@ -1,7 +1,6 @@
 package me.khajiitos.spawnlessbeds.mixin;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.level.block.BedBlock;
@@ -16,9 +15,9 @@ import java.util.Optional;
 @Mixin(BedBlock.class)
 public class BedBlockMixin {
 
-    // In 1.21.1 a Direction parameter was added between BlockPos and float
+    // In 1.20.1 the signature is (EntityType, CollisionGetter, BlockPos, float) - no Direction param
     @Inject(at = @At("HEAD"), method = "findStandUpPosition", cancellable = true)
-    private static void findStandUpPosition(EntityType<?> p_49459_, CollisionGetter p_49460_, BlockPos p_49461_, Direction direction, float p_49462_, CallbackInfoReturnable<Optional<Vec3>> cir) {
+    private static void findStandUpPosition(EntityType<?> p_49459_, CollisionGetter p_49460_, BlockPos p_49461_, float p_49462_, CallbackInfoReturnable<Optional<Vec3>> cir) {
         cir.setReturnValue(Optional.empty());
     }
 }
