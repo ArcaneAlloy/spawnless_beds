@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "All rights reserved"
+
+[[mixins]]
+    config = "spawnlessbeds.mixins.json"
+
+[[mods]]
+    modId = "spawnlessbeds"
+    version = "${mod_version}"
+    displayName = "Spawnless Beds"
+    description = "Sleeping in a bed no longer sets your spawn point."
+    authors = "khajiitos"
+
+[[dependencies.spawnlessbeds]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "${neo_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.spawnlessbeds]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "${minecraft_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
